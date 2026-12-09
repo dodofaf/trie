@@ -1,0 +1,16 @@
+build/
+bin/
+out/
+*.o
+*.so
+*.out
+*.exe
+*.app
+
+.dSYM/
+
+.vscode/
+
+.DS_Store
+
+.cache/
