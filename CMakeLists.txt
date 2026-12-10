@@ -9,6 +9,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 add_executable(trie
     src/main.cpp
     src/trie.cpp
+    src/storage.cpp
 )
 
 target_include_directories(trie PRIVATE
