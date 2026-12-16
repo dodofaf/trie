@@ -11,5 +11,7 @@ private:
 public:
     bool add_set(const std::string &name);
 
+    bool contains(const std::string &name);
+
     Trie* get_set(const std::string &name);
 };

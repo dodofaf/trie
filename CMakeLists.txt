@@ -10,6 +10,7 @@ add_executable(trie
     src/main.cpp
     src/trie.cpp
     src/storage.cpp
+    src/lexer.cpp
 )
 
 target_include_directories(trie PRIVATE

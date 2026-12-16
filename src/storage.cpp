@@ -9,6 +9,10 @@ bool Storage::add_set(const std::string &name) {
     return false;
 }
 
+bool Storage::contains(const std::string &name) {
+    return sets.contains(name);
+}
+
 Trie* Storage::get_set(const std::string &name) {
     auto it = sets.find(name);
     if (it == sets.end()) {
