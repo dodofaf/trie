@@ -3,7 +3,7 @@
 #include <cctype>
 
 namespace {
-    constexpr size_t MAX_NORMAL_COMMAND_LENGTH = 5;
+    constexpr size_t MAX_NORMAL_COMMAND_LENGTH = 7;
 }
 
 Lexer::Lexer() : end_of_command(false) {
