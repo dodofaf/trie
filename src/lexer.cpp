@@ -3,7 +3,7 @@
 #include <cctype>
 
 namespace {
-    constexpr size_t MAX_NORMAL_COMMAND_LENGTH = 7;
+    constexpr size_t MAX_NORMAL_COMMAND_LENGTH = 8;
 }
 
 Lexer::Lexer() : end_of_command(false) {
@@ -15,7 +15,7 @@ bool Lexer::feed(std::string_view line) {
     bool is_string = false;
     bool in_quotes = false;
     for (size_t i=0;!end_of_command && i<=line.length();++i) {
-        if (!in_quotes && (i == line.length() || isspace(line[i]) || line[i] == ';')) {
+        if (!in_quotes && (i == line.length() || isspace(line[i]) || line[i] == ';' || line[i] == ',')) {
             if (i != start) {
                 if (is_string) {
                     if (line[start] == '\"' && line[start] == line[i-1]) {
@@ -40,6 +40,9 @@ bool Lexer::feed(std::string_view line) {
                         tokens.emplace_back(TokenType::Name, std::string(line.substr(start, i-start)));
                     }
                 }
+            }
+            if (i < line.length() && line[i] == ',') {
+                tokens.emplace_back(TokenType::Comma, ",");
             }
             if (i < line.length() && line[i] == ';') {
                 end_of_command = true;

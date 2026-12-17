@@ -6,7 +6,8 @@ enum class TokenType {
     Command,
     Specifier,
     Name,
-    Value
+    Value,
+    Comma
 };
 
 struct Token {

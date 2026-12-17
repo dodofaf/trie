@@ -2,7 +2,7 @@
 #include <iostream>
 
 std::optional<Command> parse(const std::vector<Token>& tokens) {
-    if (tokens.size() < 2 || tokens.size() > 7) {
+    if (tokens.size() < 2 || tokens.size() > 8) {
         std::cerr << "Wrong number of arguments." << std::endl;
         return std::nullopt;
     }
@@ -77,26 +77,26 @@ std::optional<Command> parse(const std::vector<Token>& tokens) {
             }
 
             if (tokens[3].str == "BETWEEN") {
-                if (tokens.size() < 6) {
+                if (tokens.size() < 7) {
                     std::cerr << "Not enough arguments." << std::endl;
                     return std::nullopt;
                 }
 
-                if (tokens[4].type != TokenType::Value || tokens[5].type != TokenType::Value) {
-                    std::cerr << "BETWEEN specifier has to be followed by two strings." << std::endl;
+                if (tokens[4].type != TokenType::Value || tokens[5].type != TokenType::Comma || tokens[6].type != TokenType::Value) {
+                    std::cerr << "BETWEEN specifier has to be followed by two comma-separated strings." << std::endl;
                     return std::nullopt;
                 }
 
                 SortOrder order = SortOrder::Asc;
-                if (tokens.size() == 7) {
-                    if (tokens[6].type != TokenType::Specifier || (tokens[6].str != "ASC" && tokens[6].str != "DESC")) {
+                if (tokens.size() == 8) {
+                    if (tokens[7].type != TokenType::Specifier || (tokens[7].str != "ASC" && tokens[7].str != "DESC")) {
                         std::cerr << "Expected ASC or DESC." << std::endl;
                         return std::nullopt;
                     }
-                    order = (tokens[6].str == "DESC") ? SortOrder::Dsc : SortOrder::Asc;
+                    order = (tokens[7].str == "DESC") ? SortOrder::Dsc : SortOrder::Asc;
                 }
 
-                return SearchCmd{tokens[1].str, BetweenQuery{tokens[4].str, tokens[5].str}, order};
+                return SearchCmd{tokens[1].str, BetweenQuery{tokens[4].str, tokens[6].str}, order};
             } else if (tokens[3].str == "MATCH") {
                 if (tokens.size() > 6) {
                     std::cerr << "Too many arguments." << std::endl;
